@@ -45,6 +45,19 @@ scripts/build-app.sh --install   # copy to /Applications and open
 the Mac has it, so the permission survives rebuilds. The icon is drawn by
 `scripts/make-icon.swift` and packed by `scripts/make-icns.sh`.
 
+## Releasing
+
+```
+scripts/release.sh             # signed, notarized dist/Glint-<version>.dmg
+scripts/release.sh --publish   # and the GitHub release v<version>
+```
+
+Bump `CFBundleShortVersionString` and `CFBundleVersion` in
+`Resources/Info.plist` first, and rewrite `RELEASE_NOTES.md` (the release
+text; under 500 characters, since that's what the CMS keeps). The CMS
+Downloads page (slug `glint`) checks this repo every 15 minutes and copies the
+newest release's .dmg, so publishing is all a new version needs.
+
 ## How it works
 
 | File | |
